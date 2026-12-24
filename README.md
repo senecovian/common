@@ -8,6 +8,9 @@ Common is not an engine. It operates the engines you install, and finished games
 
 <img width="1442" height="901" alt="image" src="https://github.com/user-attachments/assets/907f974e-c227-4865-abd7-9aa3e5d38b25" />
 
+## Example screenshot of game made with Common
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/974a8803-ad00-4549-879c-6b8561134184" />
+
 ## Start from source
 
 You need [Node.js 26](https://nodejs.org/en/download) or later.
