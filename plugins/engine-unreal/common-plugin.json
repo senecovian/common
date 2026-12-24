@@ -1,0 +1,29 @@
+{
+  "$schema": "../../packages/sdk/schemas/common-plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "common.engine-unreal",
+  "name": "Unreal Engine",
+  "version": "1.0.0",
+  "description": "Operates Unreal Engine 5 projects through Unreal Build Tool, the Automation Tool and editor Python.",
+  "license": "Apache-2.0",
+  "author": "senecovian",
+  "homepage": "https://www.unrealengine.com",
+  "common": "^1.0.0",
+  "runtime": { "type": "node", "main": "main.ts" },
+  "permissions": {
+    "files": "write",
+    "paths": { "read": ["*"] },
+    "process": ["$engine", "reg"],
+    "bridge": true
+  },
+  "contributes": {
+    "skills": ["skills/*"],
+    "settings": {
+      "type": "object",
+      "properties": {
+        "searchPaths": { "type": "array", "items": { "type": "string" }, "title": "Extra Unreal Engine folders, such as source builds", "default": [] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

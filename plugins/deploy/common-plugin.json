@@ -1,0 +1,79 @@
+{
+  "$schema": "../../packages/sdk/schemas/common-plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "common.deploy",
+  "name": "Publish to itch.io and Steam",
+  "version": "1.0.0",
+  "description": "Uploads finished builds with butler (itch.io) and SteamCMD (Steam). Both must be installed and signed in by you.",
+  "license": "Apache-2.0",
+  "author": "senecovian",
+  "common": "^1.0.0",
+  "runtime": { "type": "none" },
+  "permissions": { "process": ["butler", "steamcmd"] },
+  "contributes": {
+    "skills": ["skills/*"],
+    "tools": [
+      {
+        "id": "itch_push",
+        "title": "Upload to itch.io",
+        "description": "Upload a build folder to an itch.io channel with butler. The user must have signed in once with: butler login.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "folder": { "type": "string", "pattern": "^[^-]", "description": "Build folder, relative to the project." },
+            "target": { "type": "string", "pattern": "^[\\w-]+/[\\w-]+:[\\w.-]+$", "description": "user/game:channel, for example ada/moonrunner:windows." },
+            "version": { "type": "string", "pattern": "^[\\w.+-]+$", "description": "Version shown to players." }
+          },
+          "required": ["folder", "target", "version"],
+          "additionalProperties": false
+        },
+        "effects": ["publish", "network", "execute"],
+        "requiresProject": true,
+        "timeoutMs": 0,
+        "tags": ["deploy", "release"],
+        "run": { "type": "command", "command": "butler", "args": ["push", "{{folder}}", "{{target}}", "--userversion={{version}}"] }
+      },
+      {
+        "id": "steam_upload",
+        "title": "Upload to Steam",
+        "description": "Upload a build to Steam with SteamCMD and an app build script (.vdf). The user must have signed in to SteamCMD once in the terminal.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "account": { "type": "string", "pattern": "^\\w+$", "description": "Steam build account name. Never ask for its password." },
+            "script": { "type": "string", "pattern": "\\.vdf$", "description": "App build script, relative to the project." }
+          },
+          "required": ["account", "script"],
+          "additionalProperties": false
+        },
+        "effects": ["publish", "network", "execute"],
+        "requiresProject": true,
+        "timeoutMs": 0,
+        "tags": ["deploy", "release"],
+        "run": { "type": "command", "command": "steamcmd", "args": ["+login", "{{account}}", "+run_app_build", "{{project}}/{{script}}", "+quit"], "matchers": [{ "pattern": "^(?:ERROR!|FAILED) (.+)$", "severity": "error", "source": "steam", "groups": { "message": 1 } }] }
+      }
+    ],
+    "workflows": [
+      {
+        "id": "release-itch",
+        "title": "Build and release on itch.io",
+        "description": "Runs the tests, makes a release build and uploads it to itch.io.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "platform": { "type": "string", "description": "Build target, in the engine's own terms." },
+            "output": { "type": "string", "description": "Folder for the build, relative to the project." },
+            "target": { "type": "string", "description": "user/game:channel" },
+            "version": { "type": "string" }
+          },
+          "required": ["platform", "output", "target", "version"]
+        },
+        "steps": [
+          { "id": "test", "tool": "engine_tests_run", "input": {}, "optional": true },
+          { "id": "build", "tool": "engine_project_build", "input": { "target": "{{input.platform}}", "configuration": "release", "output": "{{input.output}}" } },
+          { "id": "upload", "tool": "itch_push", "input": { "folder": "{{input.output}}", "target": "{{input.target}}", "version": "{{input.version}}" } }
+        ]
+      }
+    ]
+  }
+}

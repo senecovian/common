@@ -1,0 +1,14 @@
+{
+  "name": "Common.Bridge.Input",
+  "rootNamespace": "Common.Bridge",
+  "references": ["Common.Bridge.Editor", "Unity.InputSystem"],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": ["COMMON_INPUT_SYSTEM"],
+  "versionDefines": [{ "name": "com.unity.inputsystem", "expression": "1.0.0", "define": "COMMON_INPUT_SYSTEM" }],
+  "noEngineReferences": false
+}

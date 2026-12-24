@@ -1,0 +1,34 @@
+{
+  "manifestVersion": 1,
+  "id": "__ID__",
+  "name": "__NAME__",
+  "version": "0.1.0",
+  "description": "__DESCRIPTION__",
+  "license": "MIT",
+  "common": "^1.0.0",
+  "runtime": { "type": "none" },
+  "permissions": { "process": ["ffmpeg"] },
+  "contributes": {
+    "tools": [
+      {
+        "id": "__PREFIX___convert_audio",
+        "title": "Convert sound to Ogg Vorbis",
+        "description": "Convert a sound file to Ogg Vorbis with FFmpeg. Fails when the output exists.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "input": { "type": "string", "pattern": "^[^-]", "description": "Source file, relative to the project." },
+            "output": { "type": "string", "pattern": "^[^-].*\\.ogg$", "description": "New .ogg file, relative to the project." }
+          },
+          "required": ["input", "output"],
+          "additionalProperties": false
+        },
+        "effects": ["read", "write", "execute"],
+        "requiresProject": true,
+        "timeoutMs": 300000,
+        "tags": ["audio", "asset"],
+        "run": { "type": "command", "command": "ffmpeg", "args": ["-n", "-loglevel", "warning", "-i", "{{input}}", "-c:a", "libvorbis", "{{output}}"] }
+      }
+    ]
+  }
+}

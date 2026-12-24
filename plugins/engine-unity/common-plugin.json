@@ -1,0 +1,29 @@
+{
+  "$schema": "../../packages/sdk/schemas/common-plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "common.engine-unity",
+  "name": "Unity",
+  "version": "1.0.0",
+  "description": "Operates Unity projects through batch mode and an editor-only bridge package.",
+  "license": "Apache-2.0",
+  "author": "senecovian",
+  "homepage": "https://unity.com",
+  "common": "^1.0.0",
+  "runtime": { "type": "node", "main": "main.ts" },
+  "permissions": {
+    "files": "write",
+    "paths": { "read": ["*"] },
+    "process": ["$engine"],
+    "bridge": true
+  },
+  "contributes": {
+    "skills": ["skills/*"],
+    "settings": {
+      "type": "object",
+      "properties": {
+        "searchPaths": { "type": "array", "items": { "type": "string" }, "title": "Extra folders that contain Unity editor versions", "default": [] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

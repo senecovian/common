@@ -1,0 +1,29 @@
+{
+  "$schema": "../../packages/sdk/schemas/common-plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "common.provider-openai",
+  "name": "OpenAI and compatible services",
+  "version": "1.0.0",
+  "description": "OpenAI, OpenRouter, local models with Ollama or LM Studio, and any server with an OpenAI-compatible API.",
+  "license": "Apache-2.0",
+  "author": "senecovian",
+  "common": "^1.0.0",
+  "runtime": { "type": "node", "main": "main.ts" },
+  "permissions": {
+    "network": ["*"],
+    "secrets": ["openai", "openrouter", "custom-ai"]
+  },
+  "contributes": {
+    "settings": {
+      "type": "object",
+      "properties": {
+        "ollamaUrl": { "type": "string", "title": "Ollama address", "default": "http://127.0.0.1:11434" },
+        "ollamaContext": { "type": "integer", "title": "Context size for Ollama models, in tokens. Larger needs more memory.", "default": 32768, "minimum": 4096 },
+        "lmStudioUrl": { "type": "string", "title": "LM Studio address", "default": "http://127.0.0.1:1234" },
+        "customUrl": { "type": "string", "title": "Address of a custom server, up to and including /v1", "default": "" },
+        "customContext": { "type": "integer", "title": "Context size of the custom server's models, in tokens", "default": 128000, "minimum": 4096 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

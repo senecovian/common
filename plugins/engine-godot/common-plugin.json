@@ -1,0 +1,28 @@
+{
+  "$schema": "../../packages/sdk/schemas/common-plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "common.engine-godot",
+  "name": "Godot",
+  "version": "1.0.0",
+  "description": "Operates Godot 4 projects: scenes, scripts, imports, exports, live inspection and API lookup.",
+  "license": "Apache-2.0",
+  "author": "senecovian",
+  "homepage": "https://godotengine.org",
+  "common": "^1.0.0",
+  "runtime": { "type": "node", "main": "main.ts" },
+  "permissions": {
+    "files": "write",
+    "paths": { "read": ["*"] },
+    "process": ["$engine", "**/godot*", "godot", "godot4", "dotnet"]
+  },
+  "contributes": {
+    "skills": ["skills/*"],
+    "settings": {
+      "type": "object",
+      "properties": {
+        "searchPaths": { "type": "array", "items": { "type": "string" }, "title": "Extra folders to search for Godot", "default": [] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

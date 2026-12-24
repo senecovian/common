@@ -1,0 +1,8 @@
+{
+  "name": "com.common.bridge",
+  "version": "1.0.0",
+  "displayName": "Common Bridge",
+  "description": "Editor-only connection to Common. It is never part of a built game.",
+  "unity": "2021.3",
+  "license": "Apache-2.0"
+}

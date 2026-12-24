@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Common plugin registry index",
+  "type": "object",
+  "required": ["plugins"],
+  "properties": {
+    "plugins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "versions"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "author": { "type": "string" },
+          "versions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["version", "url", "sha256", "common"],
+              "properties": {
+                "version": { "type": "string" },
+                "url": { "type": "string", "description": "Address of the .commonplugin package." },
+                "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Printed by: common plugin pack" },
+                "common": { "type": "string", "description": "Semver range of the plugin API." }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

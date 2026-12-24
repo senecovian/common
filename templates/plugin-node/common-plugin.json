@@ -1,0 +1,14 @@
+{
+  "manifestVersion": 1,
+  "id": "__ID__",
+  "name": "__NAME__",
+  "version": "0.1.0",
+  "description": "__DESCRIPTION__",
+  "license": "MIT",
+  "common": "^1.0.0",
+  "runtime": { "type": "node", "main": "main.ts" },
+  "permissions": { "files": "write" },
+  "contributes": {
+    "panels": [{ "id": "main", "title": "__NAME__", "entry": "panel/index.html" }]
+  }
+}

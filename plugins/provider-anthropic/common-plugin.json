@@ -1,0 +1,30 @@
+{
+  "$schema": "../../packages/sdk/schemas/common-plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "common.provider-anthropic",
+  "name": "Anthropic",
+  "version": "1.0.0",
+  "description": "Claude models through the Anthropic API.",
+  "license": "Apache-2.0",
+  "author": "senecovian",
+  "homepage": "https://platform.claude.com",
+  "common": "^1.0.0",
+  "runtime": { "type": "node", "main": "main.ts" },
+  "permissions": {
+    "network": ["api.anthropic.com"],
+    "secrets": ["anthropic"],
+    "paths": {
+      "read": ["$appdata/Anthropic", "$home/.config/anthropic"],
+      "write": ["$appdata/Anthropic", "$home/.config/anthropic"]
+    }
+  },
+  "contributes": {
+    "settings": {
+      "type": "object",
+      "properties": {
+        "refusalFallback": { "type": "boolean", "title": "Let Anthropic answer with another Claude model when the chosen one declines a request", "default": true }
+      },
+      "additionalProperties": false
+    }
+  }
+}

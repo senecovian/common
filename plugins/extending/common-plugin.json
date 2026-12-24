@@ -1,0 +1,13 @@
+{
+  "$schema": "../../packages/sdk/schemas/common-plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "common.extending",
+  "name": "Extending Common",
+  "version": "1.0.0",
+  "description": "Teaches AI agents to write plugins, tools and skills for Common.",
+  "license": "Apache-2.0",
+  "author": "senecovian",
+  "common": "^1.0.0",
+  "runtime": { "type": "none" },
+  "contributes": { "skills": ["skills/*"] }
+}

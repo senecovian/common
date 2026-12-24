@@ -1,0 +1,28 @@
+{
+  "$schema": "../../packages/sdk/schemas/common-plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "common.engine-source",
+  "name": "Source engines",
+  "version": "1.0.0",
+  "description": "Operates Source mods, Source 2 workshop addons and s&box projects with the tools that ship with the games.",
+  "license": "Apache-2.0",
+  "author": "senecovian",
+  "homepage": "https://developer.valvesoftware.com",
+  "common": "^1.0.0",
+  "runtime": { "type": "node", "main": "main.ts" },
+  "permissions": {
+    "files": "write",
+    "paths": { "read": ["*"] },
+    "process": ["$engine", "reg"]
+  },
+  "contributes": {
+    "skills": ["skills/*"],
+    "settings": {
+      "type": "object",
+      "properties": {
+        "steamPath": { "type": "string", "title": "Steam folder, when Common does not find it", "default": "" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

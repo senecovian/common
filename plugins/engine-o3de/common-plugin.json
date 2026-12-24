@@ -1,0 +1,29 @@
+{
+  "$schema": "../../packages/sdk/schemas/common-plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "common.engine-o3de",
+  "name": "O3DE",
+  "version": "1.0.0",
+  "description": "Operates Open 3D Engine projects through the o3de command line, CMake and editor Python.",
+  "license": "Apache-2.0",
+  "author": "senecovian",
+  "homepage": "https://o3de.org",
+  "common": "^1.0.0",
+  "runtime": { "type": "node", "main": "main.ts" },
+  "permissions": {
+    "files": "write",
+    "paths": { "read": ["*"] },
+    "process": ["$engine", "cmake", "**/build/*/bin/profile/Editor*"],
+    "bridge": true
+  },
+  "contributes": {
+    "skills": ["skills/*"],
+    "settings": {
+      "type": "object",
+      "properties": {
+        "searchPaths": { "type": "array", "items": { "type": "string" }, "title": "Extra O3DE engine folders", "default": [] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

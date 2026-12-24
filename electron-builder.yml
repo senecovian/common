@@ -1,0 +1,41 @@
+appId: common.harness.desktop
+productName: Common
+copyright: Copyright © 2026 senecovian
+directories:
+  app: .stage/app
+  buildResources: packages/desktop/build
+  output: release
+files:
+  - "**/*"
+extraResources:
+  - from: .stage/resources
+    to: .
+    filter: ["**/*", "!service/node_modules/**"]
+  # Listed on its own, because electron-builder treats folders with this name specially.
+  - from: .stage/resources/service/node_modules
+    to: service/node_modules
+asar: true
+# The application has no native modules. The service runs in its own Node.js.
+npmRebuild: false
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+win:
+  target: nsis
+nsis:
+  oneClick: true
+  perMachine: false
+  deleteAppDataOnUninstall: false
+mac:
+  target: dmg
+  category: public.app-category.developer-tools
+linux:
+  target: [AppImage, deb]
+  category: Development
+  maintainer: senecovian <senecovian@gmail.com>

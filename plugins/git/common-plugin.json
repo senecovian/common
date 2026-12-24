@@ -1,0 +1,14 @@
+{
+  "$schema": "../../packages/sdk/schemas/common-plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "common.git",
+  "name": "Git",
+  "version": "1.0.0",
+  "description": "Version control for the project with the installed Git and Git LFS.",
+  "license": "Apache-2.0",
+  "author": "senecovian",
+  "homepage": "https://git-scm.com",
+  "common": "^1.0.0",
+  "runtime": { "type": "node", "main": "main.ts" },
+  "permissions": { "files": "write", "process": ["git"] }
+}

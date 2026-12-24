@@ -1,0 +1,13 @@
+{
+  "$schema": "../../packages/sdk/schemas/common-plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "common.project-tools",
+  "name": "Project tools",
+  "version": "1.0.0",
+  "description": "Reads, searches and edits project files, and runs shell commands in the project.",
+  "license": "Apache-2.0",
+  "author": "senecovian",
+  "common": "^1.0.0",
+  "runtime": { "type": "node", "main": "main.ts" },
+  "permissions": { "files": "write", "process": ["powershell", "sh"], "network": ["*"] }
+}

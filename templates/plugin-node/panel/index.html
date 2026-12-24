@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="/__common/panel.css" />
+    <script src="/__common/panel.js"></script>
+  </head>
+  <body>
+    <form id="form">
+      <label>Files <input name="glob" value="**/*" required /></label>
+      <button type="submit">Count</button>
+    </form>
+    <p id="result" role="status"></p>
+    <script>
+      document.getElementById("form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const output = document.getElementById("result");
+        try {
+          const result = await common.callTool("__PREFIX___count", { glob: event.target.glob.value });
+          output.textContent = result.ok ? result.summary : result.error.message;
+        } catch (error) {
+          output.textContent = error.message;
+        }
+      });
+    </script>
+  </body>
+</html>

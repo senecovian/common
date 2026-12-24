@@ -1,0 +1,16 @@
+{
+  "$schema": "../../packages/sdk/schemas/common-plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "common.environment",
+  "name": "Environment check",
+  "version": "1.0.0",
+  "description": "Finds compilers, SDKs, launchers and build tools, and offers official ways to install what is missing.",
+  "license": "Apache-2.0",
+  "author": "senecovian",
+  "common": "^1.0.0",
+  "runtime": { "type": "node", "main": "main.ts" },
+  "permissions": {
+    "paths": { "read": ["*"] },
+    "process": ["git", "cmake", "dotnet", "java", "xcrun", "cc", "blender", "ffmpeg", "**/Microsoft Visual Studio/Installer/vswhere.exe", "**/CMake/bin/cmake.exe", "**/Git/cmd/git.exe", "**/dotnet/dotnet.exe", "**/bin/java", "**/bin/java.exe"]
+  }
+}
