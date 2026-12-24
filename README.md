@@ -4,8 +4,6 @@ Common is a development environment for making games with AI on the engine of yo
 
 Common is not an engine. It operates the engines you install, and finished games do not need Common or AI.
 
-> **State:** version 0.1.0 builds on Windows, and the packaged app was started and checked by hand. No game has been built or run through an engine integration yet, and there are no automated tests. Expect problems there. [docs/engines.md](docs/engines.md) lists what each engine integration covers.
-
 <img width="1442" height="901" alt="image" src="https://github.com/user-attachments/assets/907f974e-c227-4865-abd7-9aa3e5d38b25" />
 
 ## Example screenshot of game made with Common
